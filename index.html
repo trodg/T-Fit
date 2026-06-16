@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Travis Training">
+<meta name="theme-color" content="#111111">
+<title>Travis's Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafaf8;
+  --bg2: #f1efe8;
+  --bg3: #e8e6df;
+  --card: #ffffff;
+  --text: #1a1a18;
+  --text2: #6b6a65;
+  --text3: #9c9a92;
+  --border: rgba(0,0,0,0.08);
+  --blue: #2563eb;
+  --blue-bg: #eff6ff;
+  --blue-t: #1e40af;
+  --green: #16a34a;
+  --green-bg: #f0fdf4;
+  --green-t: #166534;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --amber-t: #92400e;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --red-t: #991b1b;
+  --purple: #7c3aed;
+  --purple-bg: #f5f3ff;
+  --purple-t: #5b21b6;
+  --teal: #0d9488;
+  --teal-bg: #f0fdfa;
+  --teal-t: #134e4a;
+  --coral: #ea580c;
+  --coral-bg: #fff7ed;
+  --coral-t: #9a3412;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111110;
+    --bg2: #1c1c1a;
+    --bg3: #2a2a27;
+    --card: #1c1c1a;
+    --text: #e8e6df;
+    --text2: #9c9a92;
+    --text3: #6b6a65;
+    --border: rgba(255,255,255,0.08);
+    --blue-bg: #172554;
+    --blue-t: #93c5fd;
+    --green-bg: #14532d;
+    --green-t: #86efac;
+    --amber-bg: #451a03;
+    --amber-t: #fcd34d;
+    --red-bg: #450a0a;
+    --red-t: #fca5a5;
+    --purple-bg: #3b0764;
+    --purple-t: #c4b5fd;
+    --teal-bg: #042f2e;
+    --teal-t: #5eead4;
+    --coral-bg: #431407;
+    --coral-t: #fdba74;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Inter', -apple-system, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  overscroll-behavior: none;
+}
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: 72px;
+}
+
+/* Header */
+.hdr {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  padding-top: calc(env(safe-area-inset-top, 12px) + 8px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.hdr-top { display: flex; justify-content: space-between; align-items: center; }
+.app-title { font-size: 18px; font-weight: 600; letter-spacing: -0.3px; }
+.day-badge {
+  font-size: 11px; padding: 4px 10px; border-radius: 20px;
+  background: var(--blue-bg); color: var(--blue-t); font-weight: 500;
+}
+.day-badge.rest { background: var(--bg2); color: var(--text2); }
+.week-nav { display: flex; gap: 4px; margin-top: 10px; }
+.week-nav button {
+  flex: 1; padding: 6px 4px; border-radius: 8px;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text2); font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all .15s;
+}
+.week-nav button.active {
+  background: var(--blue-bg); color: var(--blue-t);
+  border-color: transparent;
+}
+.week-nav button.rest-d { opacity: .45; }
+
+/* Tab bar */
+.tab-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--card); border-top: 1px solid var(--border);
+  display: flex; z-index: 20;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  max-width: 480px; margin: 0 auto;
+}
+@supports (padding: max(0px)) {
+  .tab-bar { left: max(0px, calc(50% - 240px)); right: max(0px, calc(50% - 240px)); }
+}
+.tab-item {
+  flex: 1; padding: 6px 2px 8px; text-align: center;
+  color: var(--text3); cursor: pointer; transition: color .15s;
+  font-size: 10px; font-weight: 500; letter-spacing: .02em;
+}
+.tab-item.active { color: var(--blue); }
+.tab-item svg { display: block; margin: 0 auto 2px; width: 22px; height: 22px; }
+
+/* Sections */
+.sec { padding: 14px 16px; }
+.sec-title {
+  font-size: 11px; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px;
+}
+.hidden { display: none !important; }
+
+/* Stats grid */
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.stat-card { background: var(--bg2); border-radius: 12px; padding: 12px; }
+.stat-label { font-size: 11px; color: var(--text2); margin-bottom: 2px; display: flex; align-items: center; gap: 4px; }
+.stat-val { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; }
+.stat-sub { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* Progress bar */
+.pbar-wrap { height: 4px; background: var(--bg2); border-radius: 4px; margin: 6px 0 3px; overflow: hidden; }
+.pbar-fill { height: 100%; border-radius: 4px; transition: width .3s; }
+.pbar-label { font-size: 10px; color: var(--text3); text-align: right; }
+
+/* Input groups */
+.input-row {
+  display: flex; gap: 4px; margin-top: 4px;
+}
+.input-row input, .input-row select {
+  flex: 1; padding: 6px 8px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg2);
+  color: var(--text); font-size: 12px; font-family: inherit;
+}
+.input-row button, .btn-sm {
+  padding: 6px 12px; border-radius: 8px;
+  border: none; background: var(--blue-bg); color: var(--blue-t);
+  font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit;
+  white-space: nowrap;
+}
+
+/* Cards */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; margin-bottom: 8px; overflow: hidden;
+}
+
+/* Exercise cards */
+.ex-header {
+  padding: 12px 14px; display: flex; justify-content: space-between;
+  align-items: flex-start; cursor: pointer;
+}
+.ex-name { font-size: 14px; font-weight: 600; letter-spacing: -0.2px; }
+.ex-meta { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.ex-badge {
+  font-size: 10px; padding: 3px 8px; border-radius: 6px;
+  font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+  flex-shrink: 0; margin-left: 8px;
+}
+.badge-push { background: var(--purple-bg); color: var(--purple-t); }
+.badge-pull { background: var(--teal-bg); color: var(--teal-t); }
+.badge-legs { background: var(--amber-bg); color: var(--amber-t); }
+.badge-cardio { background: var(--coral-bg); color: var(--coral-t); }
+.badge-core { background: var(--blue-bg); color: var(--blue-t); }
+.ex-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border);
+}
+.ex-tip {
+  font-size: 13px; color: var(--text2); padding: 10px 0;
+  line-height: 1.5;
+}
+.sets-row { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
+.set-btn {
+  padding: 6px 12px; border-radius: 8px;
+  border: 1px solid var(--border); background: transparent;
+  font-size: 12px; color: var(--text2); cursor: pointer;
+  font-weight: 500; transition: all .15s; font-family: inherit;
+}
+.set-btn.done {
+  background: var(--green-bg); color: var(--green-t);
+  border-color: transparent;
+}
+.swap-btn {
+  font-size: 11px; color: var(--amber); cursor: pointer;
+  padding: 4px 0; border: none; background: none;
+  font-weight: 500; display: block; margin-top: 6px; font-family: inherit;
+}
+.swap-box {
+  background: var(--bg2); border-radius: 10px;
+  padding: 4px; margin-top: 6px;
+}
+.swap-opt {
+  padding: 8px 10px; border-radius: 8px; cursor: pointer;
+  font-size: 13px; color: var(--text); transition: background .1s;
+}
+.swap-opt:hover, .swap-opt:active { background: var(--bg3); }
+
+/* Mode picker */
+.mode-pick { text-align: center; padding: 2rem 16px; }
+.mode-title { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.mode-sub { font-size: 13px; color: var(--text2); margin-bottom: 16px; }
+.mode-btns { display: flex; gap: 10px; justify-content: center; }
+.mode-btn {
+  padding: 20px; border-radius: 16px; border: 1px solid var(--border);
+  background: var(--card); cursor: pointer; text-align: center;
+  flex: 1; max-width: 160px; transition: all .15s;
+}
+.mode-btn:hover, .mode-btn:active {
+  border-color: var(--blue); background: var(--blue-bg);
+}
+.mode-btn .icon { font-size: 28px; margin-bottom: 6px; }
+.mode-btn .label { font-size: 14px; font-weight: 600; }
+.mode-btn .sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+/* Timer */
+.timer-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px; margin-bottom: 12px;
+  text-align: center;
+}
+.timer-display {
+  font-size: 56px; font-weight: 600; letter-spacing: -2px;
+  font-variant-numeric: tabular-nums; margin: 8px 0;
+}
+.timer-label { font-size: 12px; color: var(--text2); }
+.timer-presets { display: flex; gap: 4px; justify-content: center; margin: 10px 0; }
+.timer-presets button {
+  padding: 5px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text2); font-size: 12px; cursor: pointer;
+  font-family: inherit; font-weight: 500;
+}
+.timer-presets button:active { background: var(--bg2); }
+.timer-actions { display: flex; gap: 8px; margin-top: 12px; }
+.timer-actions button {
+  flex: 1; padding: 12px; border-radius: 12px;
+  border: 1px solid var(--border); background: transparent;
+  font-size: 14px; font-weight: 500; cursor: pointer;
+  font-family: inherit; color: var(--text);
+}
+.timer-actions .primary {
+  background: var(--blue); color: #fff; border-color: transparent;
+}
+
+/* Rating */
+.rate-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px; margin: 0 0 8px;
+  text-align: center;
+}
+.rate-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.rate-sub { font-size: 12px; color: var(--text2); margin-bottom: 10px; }
+.rate-btns { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+.rate-btn {
+  padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--border); background: transparent;
+  font-size: 12px; cursor: pointer; font-weight: 500;
+  min-width: 50px; font-family: inherit; color: var(--text);
+}
+.rate-btn:active, .rate-btn.sel {
+  background: var(--blue-bg); color: var(--blue-t);
+  border-color: transparent;
+}
+.rate-result {
+  margin-top: 10px; font-size: 13px; color: var(--blue-t);
+  line-height: 1.5; background: var(--blue-bg);
+  padding: 10px; border-radius: 10px;
+}
+
+/* Rest screen */
+.rest-screen { text-align: center; padding: 2rem 16px; }
+.rest-icon { font-size: 48px; margin-bottom: 12px; opacity: .4; }
+.rest-title { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+.rest-desc { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 14px; }
+.rest-list {
+  text-align: left; background: var(--bg2);
+  border-radius: 14px; padding: 12px 14px;
+}
+.rest-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.rest-item:last-child { border: none; }
+.rest-item .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--blue); flex-shrink: 0;
+}
+
+/* Done banner */
+.done-banner {
+  background: var(--green-bg); border-radius: 14px;
+  padding: 16px; text-align: center; margin-bottom: 8px;
+}
+.done-banner .title { font-size: 16px; font-weight: 600; color: var(--green-t); }
+.done-banner .sub { font-size: 12px; color: var(--green-t); opacity: .8; }
+
+/* Diet */
+.food-log {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 12px; margin-bottom: 4px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.food-info { flex: 1; }
+.food-type { font-size: 10px; color: var(--text3); text-transform: uppercase; font-weight: 600; letter-spacing: .04em; }
+.food-text { font-size: 13px; margin-top: 1px; }
+.food-cal { font-size: 13px; font-weight: 600; color: var(--blue-t); margin: 0 8px; white-space: nowrap; }
+.food-del {
+  width: 24px; height: 24px; border-radius: 6px;
+  border: none; background: var(--red-bg); color: var(--red-t);
+  font-size: 14px; cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+}
+.sug-card {
+  background: var(--green-bg); border-radius: 12px;
+  padding: 12px 14px; margin-top: 10px;
+}
+.sug-title {
+  font-size: 12px; font-weight: 600; color: var(--green-t);
+  margin-bottom: 8px;
+}
+.sug-item {
+  font-size: 12px; color: var(--green-t); line-height: 1.5;
+  padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.sug-item:last-child { border: none; }
+
+/* Goals */
+.goal-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px 14px; margin-bottom: 8px;
+}
+.goal-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.goal-item:last-child { border: none; }
+.goal-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.goal-text { flex: 1; font-size: 13px; }
+.goal-pct { font-size: 12px; font-weight: 600; color: var(--blue-t); }
+
+/* History item */
+.hist-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; margin-bottom: 4px;
+}
+.hist-date { font-size: 10px; color: var(--text3); }
+.hist-title { font-size: 14px; font-weight: 600; }
+.hist-meta { font-size: 11px; color: var(--text2); }
+
+/* HR zones bar */
+.hr-bar { display: flex; gap: 2px; height: 6px; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+.hr-bar div { flex: 1; border-radius: 3px; }
+
+/* Full width button */
+.btn-full {
+  width: 100%; padding: 12px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--card);
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  font-family: inherit; color: var(--text); margin-top: 8px;
+}
+.btn-full.primary {
+  background: var(--blue); color: #fff; border-color: transparent;
+}
+
+/* Progression notes */
+.prog-notes {
+  background: var(--bg2); border-radius: 12px;
+  padding: 14px; font-size: 13px; color: var(--text2);
+  line-height: 1.6; margin-bottom: 8px;
+}
+.prog-notes strong { color: var(--text); font-weight: 600; }
+
+/* HR zone legend */
+.hr-legend { font-size: 12px; color: var(--text2); line-height: 1.6; }
+.hr-dot {
+  display: inline-block; width: 8px; height: 8px;
+  border-radius: 2px; margin-right: 4px; vertical-align: middle;
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="app-title">Travis's training</span>
+      <span class="day-badge" id="hdr-badge">Monday</span>
+    </div>
+    <div class="week-nav" id="week-nav"></div>
+  </div>
+  <div id="tab-dash"><div class="sec" id="v-dash"></div></div>
+  <div id="tab-wo" class="hidden"><div id="v-wo"></div></div>
+  <div id="tab-diet" class="hidden"><div class="sec" id="v-diet"></div></div>
+  <div id="tab-tmr" class="hidden"><div class="sec" id="v-tmr"></div></div>
+  <div id="tab-prog" class="hidden"><div class="sec" id="v-prog"></div></div>
+  <div id="tab-goals" class="hidden"><div class="sec" id="v-goals"></div></div>
+  <div class="tab-bar" id="tab-bar"></div>
+</div>
+
+<script>
+// === DATA ===
+const TABS = [
+  {id:'dash',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',label:'Dashboard'},
+  {id:'wo',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11"/><path d="M3 12h1.5m15 0H21M5 8.5V15.5M19 8.5V15.5M7 5v14M17 5v14"/></svg>',label:'Workout'},
+  {id:'diet',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 009-9H3a9 9 0 009 9z"/><path d="M7 3v4M12 3v4M17 3v4"/></svg>',label:'Diet'},
+  {id:'tmr',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6M22 6l-3-3"/></svg>',label:'Timer'},
+  {id:'prog',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>',label:'Progress'},
+  {id:'goals',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',label:'Goals'}
+];
+
+const DAYS_META = [
+  {nm:'Monday',lb:'Push day',rest:false,k:'mon',foc:'Chest, shoulders, traps & triceps'},
+  {nm:'Tuesday',lb:'Cardio + core',rest:false,k:'tue',foc:'Low-impact circuits + core stability for back support'},
+  {nm:'Wednesday',lb:'Pull day',rest:false,k:'wed',foc:'Back, rear delts, traps & biceps — pain management foundation'},
+  {nm:'Thursday',lb:'Legs + metabolic',rest:false,k:'thu',foc:'Joint-friendly legs + fat-burning finisher'},
+  {nm:'Friday',lb:'Recovery',rest:true},{nm:'Saturday',lb:'Recovery',rest:true},{nm:'Sunday',lb:'Recovery',rest:true}
+];
+
+const EXERCISES = {
+mon:[
+  {id:'inc-db',nm:'Incline dumbbell press',bg:'push',bc:'badge-push',s:3,r:'10-12',rs:90,
+   g:{nm:'Incline dumbbell press',tip:'Incline bench, 20-25 lb dumbbells. Keep elbows at 45 degrees from body to protect your repaired shoulder. Squeeze pecs hard at the top. Start lighter than you think.'},
+   h:{nm:'Incline band press / med ball press',tip:'Sit against a chair at an incline angle and press bands forward, or lie on your back and press the 25 lb medicine ball from chest. Same 45 degree elbow cue.'},
+   sw:[{nm:'Floor dumbbell press',g:'Flat on floor with dumbbells — limits range to protect shoulder',h:'Floor press with medicine ball — press from chest, squeeze at top'},{nm:'Push-up with 2-sec pause',g:'Bodyweight, 2 second pause at bottom for deep pec stretch',h:'Same — or hands on medicine ball for added depth'}]},
+  {id:'cable-fly',nm:'Cable fly / band fly',bg:'push',bc:'badge-push',s:3,r:'12-15',rs:60,
+   g:{nm:'Cable fly',tip:'Cables at chest height, slight lean forward. Slow and controlled — this is your pec isolation movement. Feel the stretch at the bottom.'},
+   h:{nm:'Resistance band fly',tip:'Band anchored behind you at chest height. Same arc motion. Or medicine ball squeeze press — hold ball between palms, press out and squeeze.'},
+   sw:[{nm:'Svend press',g:'Squeeze two 5 lb plates together, press out from chest — constant pec tension',h:'Medicine ball squeeze press — press ball between palms, extend arms'},{nm:'Pec deck machine',g:'Machine fly, controlled, full range of motion',h:'Band crossover from low anchor — cross hands at top for peak contraction'}]},
+  {id:'pushup',nm:'Push-up variation',bg:'push',bc:'badge-push',s:3,r:'10-15',rs:60,
+   g:{nm:'Weighted push-up',tip:'Plate on back or feet elevated. Wide grip hits pecs, narrow grip hits triceps. Keep wrists under shoulders.'},
+   h:{nm:'Push-up (bodyweight)',tip:'Standard, incline (hands on chair), or hands on medicine ball for instability challenge. Wall push-ups on bad pain days.'},
+   sw:[{nm:'Dumbbell squeeze press',g:'Dumbbells pressed together throughout, press up — constant pec tension',h:'Diamond push-up — on knees if needed for comfort'},{nm:'Decline push-up',g:'Feet on bench, hands on floor — more upper chest emphasis',h:'Feet on stair or chair, hands on floor'}]},
+  {id:'db-shrug',nm:'Dumbbell shrug',bg:'push',bc:'badge-push',s:3,r:'12-15',rs:60,
+   g:{nm:'Dumbbell shrug',tip:'Straight up and down — do NOT roll your shoulders. Hold at the top for 2 full seconds. Start 30-40 lbs each hand. Builds trap thickness fast.'},
+   h:{nm:'Band shrug / med ball overhead shrug',tip:'Stand on band center, shrug handles up and hold. Or hold medicine ball overhead and shrug shoulders to ears — 3 second hold.'},
+   sw:[{nm:'Farmers carry (30 sec)',g:'Heavy dumbbells in each hand, walk and hold — traps on fire',h:'Medicine ball overhead carry 30 seconds — traps and shoulders together'},{nm:'Trap bar shrug',g:'Trap bar if available — more natural grip angle for heavy loads',h:'Loaded backpack shrug — fill a backpack with books, shrug and hold'}]},
+  {id:'lat-raise',nm:'Lateral raise',bg:'push',bc:'badge-push',s:3,r:'12-15',rs:60,
+   g:{nm:'Dumbbell lateral raise',tip:'Lead with your elbows, not your hands. Stop at shoulder height — going higher is impingement risk with your shoulder history. Start at 10 lbs.'},
+   h:{nm:'Band lateral raise',tip:'Stand on band, raise arms to shoulder height. Great resistance curve — gets harder at the top where it matters most.'},
+   sw:[{nm:'Cable lateral raise',g:'Single arm cable — constant tension throughout the full range',h:'Medicine ball front raise — ball in both hands, raise to eye level'},{nm:'Plate front raise',g:'Hold a plate by the edges, raise to shoulder height',h:'Band front raise — similar movement pattern'}]},
+  {id:'band-upright',nm:'Band upright row',bg:'push',bc:'badge-push',s:3,r:'12-15',rs:60,
+   g:{nm:'Cable upright row',tip:'Light cable, pull to chin height, elbows high and wide. Hits front delts and upper traps simultaneously. Bands or cables only — barbell version is rough on shoulders.'},
+   h:{nm:'Band upright row',tip:'Stand on band, pull to chin level. Bands are actually better here than barbells — less shoulder impingement risk with your history.'},
+   sw:[{nm:'Arnold press (seated)',g:'Seated, start palms facing you, rotate outward as you press up — covers all three delt heads',h:'Band overhead press — stand on band, press up with rotation'},{nm:'Band Y-raise',g:'Light dumbbells, arms in Y shape raising overhead — hits all delt heads and traps',h:'Band Y-raise — excellent for shoulder health and trap development'}]},
+  {id:'tri-push',nm:'Tricep pushdown',bg:'push',bc:'badge-push',s:3,r:'12-15',rs:60,
+   g:{nm:'Cable tricep pushdown',tip:'Rope attachment. Keep elbows pinned to your sides the entire time. Full extension at the bottom and squeeze. Builds the arm thickness you want.'},
+   h:{nm:'Band pushdown / med ball extension',tip:'Band anchored overhead in a door, push down. Or overhead tricep extension holding the medicine ball behind your head, press up.'},
+   sw:[{nm:'Skull crusher (light)',g:'EZ bar or light dumbbells, lying on bench — be careful with shoulder positioning',h:'Medicine ball overhead extension — lower behind head slowly, press up'},{nm:'Diamond push-up',g:'Close hand push-up on floor — bodyweight tricep builder',h:'Same — on knees if needed for wrist or shoulder comfort'}]}
+],
+tue:[
+  {id:'jj',nm:'Jumping jack circuit',bg:'cardio',bc:'badge-cardio',s:4,r:'30s on / 20s off',rs:60,
+   g:{nm:'Jumping jack circuit',tip:'30 seconds all-out, 20 seconds rest. 4 rounds. Keep core tight throughout.'},
+   h:{nm:'Jumping jack circuit',tip:'Carpet or grass preferred for your joints. On a flare-up day swap for step-jacks (no jump) or fast march in place.'},
+   sw:[{nm:'High-knee march',g:'Fast march in place — knees to hip height, pump arms',h:'Same — zero impact, still gets heart rate up'},{nm:'Step touch shuffle',g:'Side to side lateral shuffle — low impact but great cardio',h:'Same — good for ankle-friendly cardio days'}]},
+  {id:'band-pull',nm:'Band pull-apart',bg:'core',bc:'badge-core',s:3,r:'20',rs:45,
+   g:{nm:'Band pull-apart',tip:'Straight arms, pull band to chest level, squeeze shoulder blades together. Huge for posture with your DDD. Also hits rear delts and mid traps.'},
+   h:{nm:'Band pull-apart',tip:'Same exact movement anywhere. Use a light band.'},
+   sw:[{nm:'Prone Y-T-W raise',g:'Face down on incline bench — cycle through Y, T, and W arm positions',h:'Lying face down on floor — same arm pattern'},{nm:'Wall angel',g:'Back flat against wall, slide arms up and down like making a snow angel',h:'Same — any wall, great posture corrector'}]},
+  {id:'dead-bug',nm:'Dead bug',bg:'core',bc:'badge-core',s:3,r:'8 each side',rs:45,
+   g:{nm:'Dead bug',tip:'Press lower back INTO the floor the entire time. No neck strain — keep chin tucked. This is the single best core exercise for people with disc issues because it loads zero spinal compression.'},
+   h:{nm:'Dead bug with medicine ball',tip:'Same movement — hold the medicine ball between your opposite hand and knee for added resistance. Keep that lower back glued to the floor.'},
+   sw:[{nm:'Bird dog',g:'Hands and knees position — extend opposite arm and leg, hold 2 sec',h:'Same — hold medicine ball in extended hand for extra challenge'},{nm:'Pallof press',g:'Cable at chest height, press out and resist rotation — anti-rotation core',h:'Band anchored at chest height — press out, fight the pull'}]},
+  {id:'bridge',nm:'Glute bridge',bg:'core',bc:'badge-core',s:3,r:'15',rs:45,
+   g:{nm:'Barbell glute bridge',tip:'Barbell across hips. Squeeze glutes at the top, hold 2 seconds. Drives the posterior chain — major lower back support without loading the spine.'},
+   h:{nm:'Glute bridge with medicine ball',tip:'Medicine ball on hips for resistance. Or progress to single-leg bridges when ready. Squeeze at top, 2 second hold.'},
+   sw:[{nm:'Hip thrust off bench',g:'Upper back on bench, barbell on hips — fuller range of motion',h:'Upper back on couch or chair edge, medicine ball on hips'},{nm:'Single-leg bridge',g:'One foot planted, other leg extended — doubles the load per leg',h:'Same — no equipment needed, just bodyweight'}]},
+  {id:'plank',nm:'Forearm plank',bg:'core',bc:'badge-core',s:3,r:'20-40 sec',rs:45,
+   g:{nm:'Forearm plank',tip:'Forearm only — wrist plank is harder on your repaired shoulder. Keep spine neutral, do not let hips sag or pike up.'},
+   h:{nm:'Forearm plank on medicine ball',tip:'Forearms on the medicine ball for instability challenge. Or standard forearm plank on any flat surface.'},
+   sw:[{nm:'Side plank (each side)',g:'Forearm side plank 15-20 sec per side — obliques and spinal stability',h:'Same — stack or stagger feet based on comfort'},{nm:'Bear crawl hold',g:'Hands and toes, knees hovering 1 inch off ground — intense core activation',h:'Same — touch medicine ball alternating hands for extra challenge'}]},
+  {id:'pallof',nm:'Pallof press',bg:'core',bc:'badge-core',s:3,r:'10 each side',rs:45,
+   g:{nm:'Cable Pallof press',tip:'Stand sideways to cable at chest height. Press out from chest, resist the rotation. Bulletproofs your core without any spinal flexion — critical with your disc issues.'},
+   h:{nm:'Band Pallof press',tip:'Band anchored at chest height on a door or post. Same press-and-resist motion. This is a non-negotiable exercise for your back.'},
+   sw:[{nm:'Medicine ball rotational chop',g:'Cable chop from high to low with rotation — anti-rotation under load',h:'Medicine ball chop — hold ball, controlled rotation from high to low'},{nm:'Suitcase carry (30 sec)',g:'Heavy dumbbell in one hand only, walk — fights lateral flexion',h:'Medicine ball in one hand at your side, walk 30 seconds'}]}
+],
+wed:[
+  {id:'seat-row',nm:'Seated cable row',bg:'pull',bc:'badge-pull',s:3,r:'10-12',rs:90,
+   g:{nm:'Seated cable row',tip:'Sit tall. Pull handle to your belly button and squeeze shoulder blades together hard. NEVER round your lower back — neutral spine is absolutely critical for your C6-C7.'},
+   h:{nm:'Seated band row',tip:'Band anchored low at a door, sit on floor, pull to belly button. Or bent-over medicine ball row with both hands — hinge at hips, pull ball to chest.'},
+   sw:[{nm:'Chest-supported row',g:'Lie face down on incline bench, row dumbbells — completely eliminates low back stress',h:'Prone on floor with bands — removes low back from the equation entirely'},{nm:'Inverted row',g:'Under a Smith machine bar, pull your chest to the bar',h:'Under a sturdy table, pull your chest up to the edge'}]},
+  {id:'lat-pull',nm:'Lat pulldown',bg:'pull',bc:'badge-pull',s:3,r:'10-12',rs:90,
+   g:{nm:'Lat pulldown',tip:'Wide grip, pull to your upper chest. Lean back slightly. NEVER pull behind the neck — extremely dangerous for your C6-C7 discs.'},
+   h:{nm:'Band pulldown',tip:'Band anchored overhead at a door or pull-up bar. Kneel down and pull to your collarbone. Slow on the way back up.'},
+   sw:[{nm:'Straight-arm pulldown',g:'Cable at top, keep arms straight, pull bar to hips — pure lat isolation',h:'Band at top, arms straight, pull down to hips'},{nm:'Single-arm band pulldown',g:'One arm at a time on cable — better mind-muscle connection',h:'One arm band pulldown — fixes left-right imbalances'}]},
+  {id:'face-pull',nm:'Face pull',bg:'pull',bc:'badge-pull',s:3,r:'15-20',rs:60,
+   g:{nm:'Cable face pull',tip:'Cable set at eye height with rope attachment. Pull toward your face, keep elbows high and wide, external rotate at the end position. This is the single best shoulder rehab and posture exercise that exists.'},
+   h:{nm:'Band face pull',tip:'Band anchored at face height. Same exact motion. This exercise is non-negotiable for your shoulder health and upper back posture.'},
+   sw:[{nm:'Band pull-apart (high)',g:'Band at face height, arms straight, pull apart — similar muscle recruitment pattern',h:'Same — light band, high reps, focus on squeezing blades together'},{nm:'Prone Y-raise',g:'Face down on incline bench, raise arms in Y shape overhead',h:'Lying face down on floor, raise arms in Y — rear delt and lower trap'}]},
+  {id:'db-row',nm:'Single-arm dumbbell row',bg:'pull',bc:'badge-pull',s:3,r:'10-12 each',rs:60,
+   g:{nm:'Single-arm dumbbell row',tip:'Brace on a bench with your opposite hand and knee. Keep spine neutral. Pull your elbow straight back — not out to the side. Builds back thickness.'},
+   h:{nm:'Single-arm band row',tip:'Band anchored low, hinge at hips with one arm pulling. Or use medicine ball — support yourself on a chair, row the ball with one arm.'},
+   sw:[{nm:'Meadows row',g:'Landmine barbell, perpendicular stance — excellent lat stretch and contraction',h:'Band row with slight rotation — pull and rotate your torso slightly open'},{nm:'Renegade row',g:'Push-up position, row dumbbell alternating — back and core simultaneously',h:'Push-up position, medicine ball pull-through between hands'}]},
+  {id:'rear-fly',nm:'Rear delt fly',bg:'pull',bc:'badge-pull',s:3,r:'15',rs:60,
+   g:{nm:'Rear delt fly',tip:'Bent over at the hips or face down on an incline bench. Arms swing out wide, squeeze at the top. Fills in the rear shoulder cap for a complete look.'},
+   h:{nm:'Band rear delt fly',tip:'Band anchored at chest height, step back for tension, fly arms out wide. Or prone on floor with arms out to sides, lift and squeeze.'},
+   sw:[{nm:'Reverse pec deck',g:'Machine reverse fly — great constant tension throughout the range',h:'Band pull-apart at multiple heights — do sets at low, mid, and high anchor'},{nm:'Face-down Y-raise',g:'Light dumbbells on incline bench, prone, raise in Y shape',h:'Floor Y-raise lying face down — bodyweight only'}]},
+  {id:'trap-shrug',nm:'Trap shrug (3-sec hold)',bg:'pull',bc:'badge-pull',s:3,r:'12-15',rs:60,
+   g:{nm:'Dumbbell trap shrug',tip:'Full 3-second hold at the top of every rep. Straight up, squeeze hard, hold, then lower. Never roll your shoulders — that does nothing for trap growth.'},
+   h:{nm:'Band shrug / overhead med ball shrug',tip:'Stand on band, shrug up, 3-second hold. Or hold medicine ball overhead and shrug shoulders to ears — builds upper traps and shoulder stability together.'},
+   sw:[{nm:'Trap bar shrug',g:'Trap bar — more natural grip angle, allows heavier loads safely',h:'Heavy loaded backpack shrug — fill it up, shrug and hold 3 seconds'},{nm:'Prone trap raise',g:'Face down on bench, arms hanging, shrug blades together and raise arms slightly',h:'Floor prone trap raise — lying face down, lift arms in a shrug pattern'}]},
+  {id:'curl',nm:'Dumbbell curl (slow negative)',bg:'pull',bc:'badge-pull',s:3,r:'12-15',rs:60,
+   g:{nm:'Dumbbell curl',tip:'3-count on the way down — the slow eccentric is where your arm size will come from. Supinate your wrist (rotate palm up) as you curl up.'},
+   h:{nm:'Band curl / med ball curl',tip:'Stand on band, curl up with slow lowering. Or grip the medicine ball from the bottom with both hands and curl up — heavy and effective.'},
+   sw:[{nm:'Concentration curl',g:'Seated, elbow braced on inner thigh — strict isolation, no cheating',h:'Band concentration curl — pin your elbow on your knee for strict form'},{nm:'Zottman curl',g:'Curl up with palms up, rotate palms down at top, lower slowly — hits forearms and biceps',h:'Band version with same rotation pattern'}]},
+  {id:'hammer',nm:'Hammer curl',bg:'pull',bc:'badge-pull',s:3,r:'10-12',rs:60,
+   g:{nm:'Dumbbell hammer curl',tip:'Palms face each other throughout. This builds the brachialis — the muscle that pushes your bicep UP and makes your arm look thicker from every angle.'},
+   h:{nm:'Band hammer curl / med ball curl',tip:'Neutral grip on band handles. Or grip medicine ball by the sides and curl — targets the same brachialis muscle.'},
+   sw:[{nm:'Cross-body hammer curl',g:'Curl the dumbbell across your body toward the opposite shoulder — long head emphasis',h:'Band cross-body curl — same diagonal path'},{nm:'Reverse curl',g:'Palms face down, curl up — builds forearms and brachioradialis for that veiny look',h:'Band reverse grip curl — same pronated position'}]}
+],
+thu:[
+  {id:'leg-press',nm:'Leg press',bg:'legs',bc:'badge-legs',s:3,r:'12-15',rs:90,
+   g:{nm:'Leg press machine',tip:'Feet shoulder-width, placed mid-to-high on the platform. Do NOT go below 90 degree knee angle — with your knee history you need to protect that range. Machine eliminates balance load from your ankles.'},
+   h:{nm:'Wall sit / med ball squat',tip:'Back against wall, hold 30-60 seconds. Place medicine ball between your knees for adductor engagement. Or medicine ball goblet squat to just above 90 degrees.'},
+   sw:[{nm:'Goblet squat (partial range)',g:'Dumbbell held at chest, squat to just above 90 degrees — partial range protects knees',h:'Medicine ball goblet squat — same partial range, ball at chest'},{nm:'Band squat',g:'Band under feet, around shoulders, squat to parallel',h:'Same setup at home — band provides accommodating resistance'}]},
+  {id:'step-up',nm:'Step-up',bg:'legs',bc:'badge-legs',s:3,r:'10 each leg',rs:60,
+   g:{nm:'Step-up',tip:'Controlled step, drive through the heel. Use a low step height first (6-8 inches). Single-leg work without the deep knee flexion risk of squats.'},
+   h:{nm:'Step-up with medicine ball',tip:'Bottom stair or sturdy box. Hold medicine ball at chest for added load. Drive through the heel, control the descent.'},
+   sw:[{nm:'Reverse lunge',g:'Step backward, not forward — significantly easier on knees than forward lunges',h:'Same — hold medicine ball at chest for resistance'},{nm:'Static split squat',g:'Rear foot elevated on a low bench, partial depth — excellent quad builder',h:'Rear foot on bottom stair, medicine ball at chest'}]},
+  {id:'ham-curl',nm:'Hamstring curl',bg:'legs',bc:'badge-legs',s:3,r:'12-15',rs:60,
+   g:{nm:'Machine hamstring curl',tip:'Full range, slow and controlled. Your hamstrings directly support knee stability — this is critical for your knee dislocation history.'},
+   h:{nm:'Band hamstring curl / towel slide',tip:'Band around ankle, anchored low, lying face down and curl. Or towel hamstring curl — feet on a towel on a smooth floor, bridge up, slide feet out and back in.'},
+   sw:[{nm:'Swiss ball curl',g:'Feet on stability ball, bridge up, curl ball toward you',h:'Towel slide leg curl on smooth floor — bridge position, slide feet'},{nm:'Nordic curl (assisted)',g:'Kneeling, feet anchored, lower yourself slowly — hardest hamstring exercise',h:'Kneeling, feet under couch, lower as far as you can control'}]},
+  {id:'calf',nm:'Calf raise',bg:'legs',bc:'badge-legs',s:3,r:'15-20',rs:45,
+   g:{nm:'Standing calf raise',tip:'Full range — all the way up, all the way down. Builds ankle strength which directly helps manage your ankle arthritis long-term.'},
+   h:{nm:'Calf raise off stair',tip:'Bottom stair edge. Single-leg to progress. Hold medicine ball for added load.'},
+   sw:[{nm:'Seated calf raise',g:'Machine or dumbbell on knees — specifically targets the soleus muscle',h:'Seated, medicine ball on knees, raise heels — soleus focus'},{nm:'Eccentric calf lower',g:'Rise up on both feet, lower slowly on one — builds tendon strength',h:'Same on stair edge — slow eccentric focus'}]},
+  {id:'rdl',nm:'Romanian deadlift',bg:'legs',bc:'badge-legs',s:3,r:'12',rs:60,
+   g:{nm:'Dumbbell Romanian deadlift',tip:'Hinge at hips, slight knee bend, keep spine neutral ALWAYS. Start with light weight. Strengthens hamstrings and lower back safely when done right.'},
+   h:{nm:'Band / med ball Romanian deadlift',tip:'Stand on band and hinge forward. Or hold the medicine ball and hinge — same hip-dominant pattern. Keep that spine neutral.'},
+   sw:[{nm:'Single-leg RDL',g:'One leg, dumbbell in opposite hand — builds balance, hamstring, and hip stability',h:'Medicine ball single-leg RDL — excellent proprioception training for your ankles'},{nm:'Good morning (light)',g:'Light barbell on back, hinge at hips — lower back strengthener',h:'Band looped around neck and under feet, hinge forward'}]},
+  {id:'finisher',nm:'Metabolic finisher circuit',bg:'cardio',bc:'badge-cardio',s:3,r:'40s on / 20s off',rs:60,
+   g:{nm:'Metabolic circuit',tip:'Pick 2-3: jumping jacks, step touches, battle ropes, medicine ball slams, bike sprints. Keep moving the entire work interval. This is where the lower belly fat goes.'},
+   h:{nm:'Metabolic circuit',tip:'Pick 2-3: jumping jacks, step-touches, high-knee march, medicine ball slams on the grass, medicine ball squat-to-press. This is your fat-burning engine.'},
+   sw:[{nm:'Jump rope (or simulate)',g:'Jump rope 40 seconds — excellent cardio, surprisingly low impact when light on feet',h:'Simulate the jump rope motion — same movement without the rope, still effective'},{nm:'Mountain climber (slow tempo)',g:'Plank position, drive knees in slowly and controlled — low impact version',h:'Same — slow controlled pace protects your joints while keeping heart rate up'}]}
+]};
+
+const FOODS = {
+  grapes:62,grape:62,apple:95,banana:105,orange:62,strawberries:50,blueberries:85,watermelon:86,peach:60,pear:100,mango:200,pineapple:82,cherry:50,cherries:50,
+  biscuit:200,biscuits:200,toast:80,oatmeal:150,cereal:200,pancake:175,pancakes:350,waffle:220,bagel:270,muffin:350,donut:280,croissant:230,granola:200,yogurt:150,
+  egg:90,eggs:180,bacon:80,sausage:250,
+  chicken:280,beef:350,steak:400,ribeye:500,pork:300,shrimp:100,fish:200,salmon:350,tilapia:200,tuna:180,turkey:250,ribs:350,wings:430,
+  rice:200,pasta:220,bread:80,noodles:220,potato:160,potatoes:320,fries:365,
+  salad:150,broccoli:55,corn:90,beans:220,greenbeans:35,carrots:45,spinach:25,
+  pizza:285,hamburger:450,burger:450,cheeseburger:530,hotdog:290,sandwich:350,wrap:320,taco:210,tacos:420,burrito:500,sub:450,
+  jambalaya:450,gumbo:350,chili:300,soup:200,stew:300,casserole:400,stirfry:350,
+  soda:140,coke:140,cola:140,pepsi:150,sprite:140,drpepper:150,mountaindew:170,juice:120,oj:110,coffee:5,latte:190,beer:150,wine:125,water:0,tea:2,gatorade:80,
+  chips:250,pretzels:200,crackers:150,cookies:200,cookie:200,cake:350,pie:300,icecream:275,candy:250,chocolate:210,brownie:350,
+  proteinshake:200,proteinbar:250,jerky:120,nuts:170,almonds:170,peanuts:160,trailmix:300,peanutbutter:190,
+  nuggets:280,popcorn:100,nachos:350,quesadilla:380,enchilada:320,cornbread:175,biscuitsandgravy:450,gravy:80
+};
+
+// === STATE ===
+let state = loadState();
+
+function defaultState() {
+  return {
+    cDay: new Date().getDay() === 0 ? 6 : new Date().getDay() - 1,
+    cTab: 'dash',
+    mode: {},
+    comp: {},
+    wts: {},
+    showB: {},
+    showSw: {},
+    swapped: {},
+    ratings: {},
+    sessions: [],
+    totalSets: 0,
+    steps: 0,
+    hr: 0,
+    wSec: 0,
+    meals: [],
+    waterOz: 0,
+    lastDate: new Date().toDateString()
+  };
+}
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('travis_training'));
+    if (s) {
+      if (s.lastDate !== new Date().toDateString()) {
+        s.comp = {};
+        s.mode = {};
+        s.showB = {};
+        s.showSw = {};
+        s.swapped = {};
+        s.ratings = {};
+        s.meals = [];
+        s.waterOz = 0;
+        s.steps = 0;
+        s.hr = 0;
+        s.wSec = 0;
+        s.lastDate = new Date().toDateString();
+      }
+      return s;
+    }
+  } catch(e) {}
+  return defaultState();
+}
+
+function save() {
+  try { localStorage.setItem('travis_training', JSON.stringify(state)); } catch(e) {}
+}
+
+// Timer state (not persisted)
+let tSec = 90, tTotal = 90, tRunning = false, tInterval = null;
+let wRunning = false, wInterval = null;
+
+// === INIT ===
+function init() {
+  // Build week nav
+  let nav = '';
+  DAYS_META.forEach((d, i) => {
+    nav += `<button class="${i === state.cDay ? 'active' : ''} ${d.rest ? 'rest-d' : ''}" onclick="setDay(${i})">${d.nm.slice(0,3)}</button>`;
+  });
+  document.getElementById('week-nav').innerHTML = nav;
+
+  // Build tab bar
+  let tb = '';
+  TABS.forEach(t => {
+    tb += `<div class="tab-item ${t.id === state.cTab ? 'active' : ''}" onclick="setTab('${t.id}')">${t.icon}<span>${t.label}</span></div>`;
+  });
+  document.getElementById('tab-bar').innerHTML = tb;
+
+  renderAll();
+}
+
+function setDay(d) {
+  state.cDay = d;
+  save();
+  const btns = document.querySelectorAll('.week-nav button');
+  btns.forEach((b, i) => {
+    b.className = (i === d ? 'active ' : '') + (DAYS_META[i].rest ? 'rest-d' : '');
+  });
+  const day = DAYS_META[d];
+  const badge = document.getElementById('hdr-badge');
+  badge.textContent = day.nm + (day.rest ? '' : ' \u00b7 ' + day.lb);
+  badge.className = 'day-badge' + (day.rest ? ' rest' : '');
+  renderAll();
+}
+
+function setTab(t) {
+  state.cTab = t;
+  TABS.forEach(tab => {
+    document.getElementById('tab-' + tab.id).classList.toggle('hidden', tab.id !== t);
+  });
+  document.querySelectorAll('.tab-item').forEach((el, i) => {
+    el.classList.toggle('active', TABS[i].id === t);
+  });
+  renderAll();
+}
+
+function renderAll() {
+  if (state.cTab === 'dash') renderDash();
+  else if (state.cTab === 'wo') renderWO();
+  else if (state.cTab === 'diet') renderDiet();
+  else if (state.cTab === 'tmr') renderTmr();
+  else if (state.cTab === 'prog') renderProg();
+  else if (state.cTab === 'goals') renderGoals();
+}
+
+// === DASHBOARD ===
+function renderDash() {
+  const d = DAYS_META[state.cDay];
+  const dk = 'd' + state.cDay;
+  const exs = d.rest ? [] : (EXERCISES[d.k] || []);
+  const allS = exs.reduce((a, e) => a + e.s, 0);
+  const doneS = Object.keys(state.comp).filter(k => k.startsWith(dk + '_')).length;
+  const pct = allS ? Math.round(doneS / allS * 100) : 0;
+  const calW = Math.round(state.wSec / 60 * 6.5);
+  const calS = Math.round(state.steps * 0.04);
+  const calF = state.meals.reduce((a, m) => a + m.cal, 0);
+
+  let h = `<div class="sec-title">Today's activity</div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">\u{1F6B6} Steps</div>
+      <div class="stat-val">${state.steps.toLocaleString()}</div>
+      <div class="stat-sub">Goal: 8,000</div>
+      <div class="pbar-wrap"><div class="pbar-fill" style="width:${Math.min(100, Math.round(state.steps/8000*100))}%;background:var(--blue)"></div></div>
+      <div class="input-row"><input type="number" id="d-steps" placeholder="Steps"><button onclick="state.steps=parseInt(document.getElementById('d-steps').value)||0;save();renderDash()">Log</button></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">\u2764\uFE0F Heart rate</div>
+      <div class="stat-val">${state.hr || '--'} <span style="font-size:12px;font-weight:400">bpm</span></div>
+      <div class="stat-sub">${state.hr ? hrZone(state.hr) : 'Log a reading'}</div>
+      <div class="hr-bar">
+        <div style="background:${state.hr && state.hr<100 ? '#2563eb' : '#93c5fd'}"></div>
+        <div style="background:${state.hr>=100 && state.hr<130 ? '#16a34a' : '#86efac'}"></div>
+        <div style="background:${state.hr>=130 && state.hr<155 ? '#d97706' : '#fcd34d'}"></div>
+        <div style="background:${state.hr>=155 && state.hr<175 ? '#ea580c' : '#fdba74'}"></div>
+        <div style="background:${state.hr>=175 ? '#dc2626' : '#fca5a5'}"></div>
+      </div>
+      <div class="input-row"><input type="number" id="d-hr" placeholder="BPM"><button onclick="state.hr=parseInt(document.getElementById('d-hr').value)||0;save();renderDash()">Log</button></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">\uD83D\uDD25 Burned</div>
+      <div class="stat-val">${(calW + calS).toLocaleString()}</div>
+      <div class="stat-sub">Workout + steps</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">\uD83C\uDF7D Consumed</div>
+      <div class="stat-val">${calF.toLocaleString()}</div>
+      <div class="stat-sub">${state.meals.length} items logged</div>
+    </div>
+  </div>`;
+
+  if (!d.rest) {
+    h += `<div class="sec-title">${d.nm} \u2014 ${d.lb}</div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:4px">${d.foc}</div>
+    <div class="pbar-wrap"><div class="pbar-fill" style="width:${pct}%;background:var(--green)"></div></div>
+    <div class="pbar-label">${doneS}/${allS} sets \u00b7 ${pct}%</div>
+    <button class="btn-full primary" onclick="setTab('wo')">Start workout</button>`;
+  } else {
+    h += `<div class="sec-title">${d.nm} \u2014 recovery</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.6">Rest day. Walk, stretch, hydrate. Your muscles grow during recovery, not during the workout.</div>`;
+  }
+
+  document.getElementById('v-dash').innerHTML = h;
+}
+
+function hrZone(hr) {
+  if (hr < 100) return 'Resting zone';
+  if (hr < 130) return 'Fat burn zone';
+  if (hr < 155) return 'Cardio zone';
+  if (hr < 175) return 'Peak zone';
+  return 'Max effort';
+}
+
+// === WORKOUT ===
+function renderWO() {
+  const d = DAYS_META[state.cDay];
+  const el = document.getElementById('v-wo');
+
+  if (d.rest) {
+    el.innerHTML = `<div class="rest-screen">
+      <div class="rest-icon">\uD83C\uDF3F</div>
+      <div class="rest-title">${d.nm} \u2014 active recovery</div>
+      <div class="rest-desc">Your muscles grow during rest. Move gently to keep joints mobile and circulation flowing.</div>
+      <div class="rest-list">
+        <div class="rest-item"><div class="dot"></div>Walk 20-30 min (you already crush this)</div>
+        <div class="rest-item"><div class="dot"></div>Light stretching \u2014 hip flexors, chest, lats</div>
+        <div class="rest-item"><div class="dot"></div>Extra hydration \u2014 keep the water flowing</div>
+        <div class="rest-item"><div class="dot"></div>Prioritize sleep \u2014 key for muscle repair</div>
+        <div class="rest-item"><div class="dot"></div>Foam roll or self-massage \u2014 glutes, upper back</div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  const dk = 'd' + state.cDay;
+
+  if (!state.mode[dk]) {
+    el.innerHTML = `<div class="mode-pick">
+      <div class="mode-title">Where are you training today?</div>
+      <div class="mode-sub">All exercises adjust to your available equipment</div>
+      <div class="mode-btns">
+        <div class="mode-btn" onclick="state.mode['${dk}']='gym';save();renderWO()">
+          <div class="icon">\uD83C\uDFCB\uFE0F</div>
+          <div class="label">Gym</div>
+          <div class="sub">Full equipment</div>
+        </div>
+        <div class="mode-btn" onclick="state.mode['${dk}']='home';save();renderWO()">
+          <div class="icon">\uD83C\uDFE0</div>
+          <div class="label">Home</div>
+          <div class="sub">Bands + 25 lb ball</div>
+        </div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  const m = state.mode[dk];
+  const exs = EXERCISES[d.k] || [];
+  const allS = exs.reduce((a, e) => a + e.s, 0);
+  const doneS = Object.keys(state.comp).filter(k => k.startsWith(dk + '_')).length;
+  const pct = allS ? Math.round(doneS / allS * 100) : 0;
+
+  let h = `<div class="sec">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="font-size:12px;color:var(--text2)">${d.foc}</div>
+      <button class="btn-sm" style="font-size:11px;padding:4px 10px" onclick="state.mode['${dk}']=null;save();renderWO()">
+        ${m === 'gym' ? '\uD83C\uDFCB\uFE0F Gym' : '\uD83C\uDFE0 Home'} \u2194
+      </button>
+    </div>
+    <div class="pbar-wrap"><div class="pbar-fill" style="width:${pct}%;background:var(--green)"></div></div>
+    <div class="pbar-label">${doneS}/${allS} sets \u00b7 ${pct}%</div>
+  </div>`;
+
+  if (pct === 100) {
+    h += `<div class="sec"><div class="done-banner"><div class="title">\u2713 Workout complete!</div><div class="sub">${d.nm} done. Great work.</div></div>`;
+    if (!state.ratings[dk]) {
+      h += `<div class="rate-card"><div class="rate-title">How was that session?</div><div class="rate-sub">This adapts your plan going forward</div><div class="rate-btns">`;
+      ['Too easy','Easy','Just right','Hard','Too hard'].forEach((l, i) => {
+        h += `<button class="rate-btn" onclick="doRate(${i+1},'${dk}')">${l}</button>`;
+      });
+      h += `</div></div>`;
+    } else {
+      const r = state.ratings[dk];
+      let msg = '';
+      if (r <= 2) msg = 'Next session: add 1 set to each exercise or increase weight by 5 lbs. You are ready for more.';
+      else if (r === 3) msg = 'You are right in the sweet spot. Maintain current volume and weight. Consistency wins.';
+      else msg = 'Consider dropping 1 set per exercise or reducing weight by 5 lbs next session. Recovery matters \u2014 listen to your body.';
+      h += `<div class="rate-card"><div class="rate-title">Session rated: ${['','Too easy','Easy','Just right','Hard','Too hard'][r]}</div><div class="rate-result">${msg}</div></div>`;
+    }
+    h += `</div>`;
+  }
+
+  exs.forEach(ex => {
+    const ek = dk + '_' + ex.id;
+    const sw = state.swapped[ek];
+    const cur = sw !== undefined ? ex.sw[sw] : null;
+    const info = cur ? {nm: cur.nm, tip: m === 'gym' ? cur.g : cur.h} : (m === 'gym' ? ex.g : ex.h);
+    const open = !!state.showB[ek];
+    const swOpen = !!state.showSw[ek];
+
+    let setsHtml = '<div class="sets-row">';
+    for (let i = 1; i <= ex.s; i++) {
+      const sk = ek + '_s' + i;
+      const done = !!state.comp[sk];
+      setsHtml += `<button class="set-btn${done ? ' done' : ''}" onclick="toggleSet('${sk}')">${done ? '\u2713 ' : ''}Set ${i}</button>`;
+    }
+    setsHtml += '</div>';
+
+    h += `<div class="sec" style="padding-top:0;padding-bottom:0"><div class="card">
+      <div class="ex-header" onclick="state.showB['${ek}']=!state.showB['${ek}'];save();renderWO()">
+        <div>
+          <div class="ex-name">${info.nm}</div>
+          <div class="ex-meta">${ex.s} sets \u00d7 ${ex.r} \u00b7 ${ex.rs}s rest</div>
+        </div>
+        <span class="ex-badge ${ex.bc}">${ex.bg}</span>
+      </div>`;
+
+    if (open) {
+      h += `<div class="ex-body">
+        <div class="ex-tip">${info.tip}</div>
+        ${setsHtml}
+        <div class="input-row">
+          <input type="number" placeholder="Weight (lbs)" id="w_${ek}" value="${state.wts[ek] || ''}" style="max-width:100px">
+          <input type="number" placeholder="Reps" id="r_${ek}" style="max-width:80px">
+          <button onclick="state.wts['${ek}']=document.getElementById('w_${ek}').value;save()">Log</button>
+        </div>
+        <button class="swap-btn" onclick="state.showSw['${ek}']=!state.showSw['${ek}'];save();renderWO()">\u21C4 ${swOpen ? 'Hide swaps' : 'Swap this exercise'}</button>`;
+
+      if (swOpen) {
+        h += `<div class="swap-box">`;
+        if (sw !== undefined) {
+          h += `<div class="swap-opt" onclick="delete state.swapped['${ek}'];save();renderWO()">\u2190 Back to ${m === 'gym' ? ex.g.nm : ex.h.nm}</div>`;
+        }
+        ex.sw.forEach((s, si) => {
+          if (si !== sw) {
+            h += `<div class="swap-opt" onclick="state.swapped['${ek}']=${si};save();renderWO()">\u2192 ${s.nm}</div>`;
+          }
+        });
+        h += `</div>`;
+      }
+      h += `</div>`;
+    }
+    h += `</div></div>`;
+  });
+
+  el.innerHTML = h;
+}
+
+function toggleSet(sk) {
+  if (state.comp[sk]) delete state.comp[sk];
+  else { state.comp[sk] = true; state.totalSets++; }
+  save();
+  renderWO();
+  renderDash();
+}
+
+function doRate(v, dk) {
+  state.ratings[dk] = v;
+  const d = DAYS_META[state.cDay];
+  state.sessions.unshift({
+    date: new Date().toLocaleDateString(),
+    day: d.nm, lb: d.lb,
+    secs: state.wSec,
+    sets: Object.keys(state.comp).filter(k => k.startsWith(dk + '_')).length,
+    rating: v,
+    mode: state.mode[dk] || 'gym'
+  });
+  if (state.sessions.length > 50) state.sessions.pop();
+  save();
+  renderWO();
+}
+
+// === DIET ===
+function renderDiet() {
+  const calT = state.meals.reduce((a, m) => a + m.cal, 0);
+
+  let h = `<div class="sec-title">Log a meal or snack</div>
+  <div class="input-row" style="margin-bottom:10px">
+    <select id="meal-type"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option><option>Drink</option></select>
+    <input type="text" id="meal-in" placeholder="e.g. grapes and a biscuit" style="flex:2">
+    <button onclick="addMeal()">Add</button>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Calories today</div>
+      <div class="stat-val">${calT.toLocaleString()}</div>
+      <div class="stat-sub">Approximate total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Water intake</div>
+      <div class="stat-val">${state.waterOz} <span style="font-size:12px;font-weight:400">oz</span></div>
+      <div class="input-row"><input type="number" id="water-in" placeholder="oz"><button onclick="state.waterOz+=parseInt(document.getElementById('water-in').value)||0;save();renderDiet()">Add</button></div>
+    </div>
+  </div>`;
+
+  if (state.meals.length) {
+    h += `<div class="sec-title">Today's log</div>`;
+    state.meals.forEach((m, i) => {
+      h += `<div class="food-log">
+        <div class="food-info">
+          <div class="food-type">${m.type}</div>
+          <div class="food-text">${m.text}</div>
+        </div>
+        <span class="food-cal">~${m.cal}</span>
+        <button class="food-del" onclick="state.meals.splice(${i},1);save();renderDiet();renderDash()">\u00d7</button>
+      </div>`;
+    });
+  }
+
+  h += getSuggestions();
+  document.getElementById('v-diet').innerHTML = h;
+}
+
+function addMeal() {
+  const type = document.getElementById('meal-type').value;
+  const text = document.getElementById('meal-in').value.trim();
+  if (!text) return;
+
+  const words = text.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/);
+  let cal = 0, items = [], pendingNum = 1;
+
+  words.forEach(w => {
+    if (/^\d+$/.test(w)) { pendingNum = parseInt(w); return; }
+    const clean = w.replace(/s$/, '');
+    if (FOODS[w] !== undefined) { cal += FOODS[w] * pendingNum; items.push(pendingNum > 1 ? pendingNum + 'x ' + w : w); pendingNum = 1; }
+    else if (FOODS[clean] !== undefined) { cal += FOODS[clean] * pendingNum; items.push(pendingNum > 1 ? pendingNum + 'x ' + clean : clean); pendingNum = 1; }
+    else {
+      const match = Object.keys(FOODS).find(k => w.includes(k) || k.includes(w));
+      if (match) { cal += FOODS[match] * pendingNum; items.push(pendingNum > 1 ? pendingNum + 'x ' + match : match); pendingNum = 1; }
+    }
+  });
+
+  if (cal === 0) { cal = 300; items.push('estimated meal'); }
+  state.meals.push({type, text, cal, items});
+  document.getElementById('meal-in').value = '';
+  save();
+  renderDiet();
+  renderDash();
+}
+
+function getSuggestions() {
+  const logged = state.meals.map(m => m.text.toLowerCase()).join(' ');
+  let sug = [];
+  if (/soda|coke|pepsi|sprite|drpepper|mountain.?dew/.test(logged))
+    sug.push({from: 'Soda (140+ cal, zero nutrition)', to: 'Sparkling water with lemon or lime \u2014 zero calories, still fizzy. Or unsweetened iced tea for a flavor kick.'});
+  if (/biscuit/.test(logged))
+    sug.push({from: 'Plain biscuit (200 cal, refined flour)', to: 'Whole grain toast with peanut butter \u2014 more protein, slower energy release, keeps you full way longer.'});
+  if (/fries|chips/.test(logged))
+    sug.push({from: 'Fries or chips (350+ cal, high sodium)', to: 'Roasted sweet potato wedges \u2014 more fiber, lower glycemic index, and still satisfying.'});
+  if (/pizza/.test(logged))
+    sug.push({from: 'Pizza (285+ cal per slice)', to: 'Chicken and veggie flatbread \u2014 same vibe, way more protein, less grease.'});
+  if (/burger|hamburger/.test(logged))
+    sug.push({from: 'Burger (450+ cal)', to: 'Turkey burger or lettuce wrap burger \u2014 cuts 100-200 calories, better protein-to-fat ratio.'});
+  if (/candy|chocolate|cookie|brownie|cake/.test(logged))
+    sug.push({from: 'Sugary snacks', to: 'Greek yogurt with berries and a drizzle of honey \u2014 satisfies the sweet tooth with 15g protein.'});
+
+  if (sug.length === 0) {
+    sug = [
+      {from: 'General snacking', to: 'Greek yogurt, almonds, beef jerky, hard-boiled eggs \u2014 high protein keeps you full and feeds muscle recovery.'},
+      {from: 'Pre-workout fuel', to: 'Banana with peanut butter 30 min before training \u2014 quick energy without a crash.'},
+      {from: 'Post-workout recovery', to: 'Protein shake within 30 min of finishing \u2014 30-40g protein, fast-absorbing for muscle repair.'}
+    ];
+  }
+
+  let h = `<div class="sug-card"><div class="sug-title">\uD83D\uDCA1 Healthier swaps based on your log</div>`;
+  sug.forEach(s => {
+    h += `<div class="sug-item"><strong>Instead of:</strong> ${s.from}<br><strong style="color:inherit">Try:</strong> ${s.to}</div>`;
+  });
+  return h + '</div>';
+}
+
+// === TIMER ===
+function renderTmr() {
+  const m1 = Math.floor(tSec / 60), s1 = tSec % 60;
+  const m2 = Math.floor(state.wSec / 60), s2 = state.wSec % 60;
+
+  document.getElementById('v-tmr').innerHTML = `
+  <div class="sec-title">Rest timer</div>
+  <div class="timer-card">
+    <div class="timer-label">Between sets</div>
+    <div class="timer-display">${String(m1).padStart(2,'0')}:${String(s1).padStart(2,'0')}</div>
+    <div class="timer-presets">
+      <button onclick="setTimerPreset(30)">30s</button>
+      <button onclick="setTimerPreset(45)">45s</button>
+      <button onclick="setTimerPreset(60)">1m</button>
+      <button onclick="setTimerPreset(90)">90s</button>
+      <button onclick="setTimerPreset(120)">2m</button>
+      <button onclick="setTimerPreset(180)">3m</button>
+    </div>
+    <div class="timer-actions">
+      <button onclick="resetRestTimer()">Reset</button>
+      <button class="primary" onclick="toggleRestTimer()">${tRunning ? '\u23F8 Pause' : '\u25B6 Start'}</button>
+    </div>
+  </div>
+  <div class="sec-title">Session timer</div>
+  <div class="timer-card">
+    <div class="timer-label">Total workout time</div>
+    <div class="timer-display">${String(m2).padStart(2,'0')}:${String(s2).padStart(2,'0')}</div>
+    <div class="timer-actions">
+      <button onclick="resetWorkoutTimer()">Reset</button>
+      <button class="primary" onclick="toggleWorkoutTimer()">${wRunning ? '\u23F8 Pause' : '\u25B6 Start'}</button>
+    </div>
+  </div>
+  <div style="font-size:12px;color:var(--text3);text-align:center;margin-top:6px">Target: 30-45 min per session</div>`;
+}
+
+function setTimerPreset(s) { tTotal = s; tSec = s; tRunning = false; clearInterval(tInterval); renderTmr(); }
+function toggleRestTimer() {
+  if (tRunning) { clearInterval(tInterval); tRunning = false; }
+  else {
+    tRunning = true;
+    tInterval = setInterval(() => {
+      if (tSec <= 0) { clearInterval(tInterval); tRunning = false; tSec = tTotal; renderTmr(); return; }
+      tSec--; renderTmr();
+    }, 1000);
+  }
+  renderTmr();
+}
+function resetRestTimer() { clearInterval(tInterval); tRunning = false; tSec = tTotal; renderTmr(); }
+function toggleWorkoutTimer() {
+  if (wRunning) { clearInterval(wInterval); wRunning = false; }
+  else {
+    wRunning = true;
+    wInterval = setInterval(() => { state.wSec++; save(); renderTmr(); }, 1000);
+  }
+  renderTmr();
+}
+function resetWorkoutTimer() { clearInterval(wInterval); wRunning = false; state.wSec = 0; save(); renderTmr(); }
+
+// === PROGRESS ===
+function renderProg() {
+  let h = `<div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Sessions logged</div><div class="stat-val">${state.sessions.length}</div></div>
+    <div class="stat-card"><div class="stat-label">Total sets</div><div class="stat-val">${state.totalSets}</div></div>
+    <div class="stat-card"><div class="stat-label">Avg difficulty</div><div class="stat-val">${state.sessions.length ? (state.sessions.reduce((a,s) => a + (s.rating||3), 0) / state.sessions.length).toFixed(1) : '--'}</div><div class="stat-sub">1=easy, 5=hard</div></div>
+    <div class="stat-card"><div class="stat-label">Streak</div><div class="stat-val">${Math.min(state.sessions.length, 7)}</div><div class="stat-sub">days</div></div>
+  </div>`;
+
+  const logged = Object.entries(state.wts).filter(([k,v]) => v);
+  if (logged.length) {
+    h += `<div class="sec-title">Weight log</div>`;
+    logged.forEach(([k, v]) => {
+      const parts = k.split('_');
+      const dayIdx = parseInt(parts[0].replace('d',''));
+      const exId = parts.slice(1).join('_');
+      const day = DAYS_META[dayIdx];
+      const exs = EXERCISES[day?.k] || [];
+      const ex = exs.find(e => e.id === exId);
+      if (ex) h += `<div class="hist-item"><div class="hist-date">${day.nm}</div><div class="hist-title">${ex.g.nm}</div><div class="hist-meta">${v} lbs</div></div>`;
+    });
+  }
+
+  h += `<div class="sec-title" style="margin-top:12px">Recent sessions</div>`;
+  if (state.sessions.length) {
+    state.sessions.slice(0, 10).forEach(s => {
+      const mins = Math.floor((s.secs || 0) / 60);
+      const rLabel = ['','Too easy','Easy','Just right','Hard','Too hard'][s.rating || 3];
+      h += `<div class="hist-item"><div class="hist-date">${s.date}</div><div class="hist-title">${s.day} \u00b7 ${s.lb}</div><div class="hist-meta">${mins} min \u00b7 ${s.sets} sets \u00b7 ${rLabel} \u00b7 ${s.mode}</div></div>`;
+    });
+  } else {
+    h += `<div style="font-size:13px;color:var(--text2)">Complete your first workout and rate it to see history here.</div>`;
+  }
+
+  document.getElementById('v-prog').innerHTML = h;
+}
+
+// === GOALS ===
+function renderGoals() {
+  const wk = Math.max(1, Math.ceil((state.sessions.length + 1) / 4));
+
+  document.getElementById('v-goals').innerHTML = `
+  <div class="sec-title">Your goals</div>
+  <div class="goal-card">
+    <div class="goal-item"><div class="goal-dot" style="background:var(--purple)"></div><div class="goal-text">Rebuild chest and pecs</div><span class="goal-pct">Week ${wk}</span></div>
+    <div class="goal-item"><div class="goal-dot" style="background:var(--blue)"></div><div class="goal-text">Bigger arms and vascularity</div><span class="goal-pct">Week ${wk}</span></div>
+    <div class="goal-item"><div class="goal-dot" style="background:var(--teal)"></div><div class="goal-text">Strengthen shoulders and traps</div><span class="goal-pct">Week ${wk}</span></div>
+    <div class="goal-item"><div class="goal-dot" style="background:var(--green)"></div><div class="goal-text">Back strength for pain management</div><span class="goal-pct">Week ${wk}</span></div>
+    <div class="goal-item"><div class="goal-dot" style="background:var(--coral)"></div><div class="goal-text">Improve cardio (no running)</div><span class="goal-pct">Week ${wk}</span></div>
+    <div class="goal-item"><div class="goal-dot" style="background:var(--red)"></div><div class="goal-text">Shed lower belly fat</div><span class="goal-pct">Week ${wk}</span></div>
+    <div class="goal-item"><div class="goal-dot" style="background:var(--amber)"></div><div class="goal-text">Joint-safe throughout</div><span class="goal-pct">Always</span></div>
+  </div>
+
+  <div class="sec-title">Progression plan</div>
+  <div class="prog-notes">
+    <p style="margin-bottom:6px"><strong>Weeks 1-2:</strong> Learn the movements, light weight, nail your form. 2-3 sets per exercise. Rate your sessions "just right" or "easy."</p>
+    <p style="margin-bottom:6px"><strong>Weeks 3-4:</strong> Add a set to each exercise, increase reps to the top of the range. Start logging weights consistently.</p>
+    <p style="margin-bottom:6px"><strong>Weeks 5-8:</strong> Progressive overload \u2014 add 5 lbs when you can complete all reps with clean form. Your ratings should occasionally hit "hard."</p>
+    <p style="margin-bottom:6px"><strong>Weeks 9-12:</strong> Deload every 4th week (drop weight 30%, keep reps). Push intensity weeks 1-3 of each cycle.</p>
+    <p><strong>Ongoing:</strong> Your post-workout difficulty rating drives the adaptation. Easy = add volume. Hard = hold steady. Too hard = scale back. Trust the system.</p>
+  </div>
+
+  <div class="sec-title">Heart rate zones (age 36)</div>
+  <div class="prog-notes hr-legend">
+    <p style="margin-bottom:4px"><span class="hr-dot" style="background:#2563eb"></span><strong>Below 100 bpm:</strong> Resting / warm-up</p>
+    <p style="margin-bottom:4px"><span class="hr-dot" style="background:#16a34a"></span><strong>100-130 bpm:</strong> Fat burn \u2014 your sweet spot for belly fat loss</p>
+    <p style="margin-bottom:4px"><span class="hr-dot" style="background:#d97706"></span><strong>130-155 bpm:</strong> Cardio improvement zone</p>
+    <p style="margin-bottom:4px"><span class="hr-dot" style="background:#ea580c"></span><strong>155-175 bpm:</strong> Peak performance</p>
+    <p><span class="hr-dot" style="background:#dc2626"></span><strong>175+ bpm:</strong> Max effort \u2014 limit time here</p>
+  </div>
+
+  <button class="btn-full" onclick="if(confirm('Reset all data? This clears sessions, weights, and meals.')){localStorage.removeItem('travis_training');state=defaultState();save();renderAll();}">Reset all data</button>`;
+}
+
+// Start
+init();
+// Set to today
+const today = new Date().getDay();
+setDay(today === 0 ? 6 : today - 1);
+</script>
+</body>
+</html>
